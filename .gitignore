@@ -1,0 +1,15 @@
+.obsidian/
+.trash/
+.env*
+*.pem
+*.key
+__pycache__/
+.venv/
+*.sqlite*
+*.db*
+runs/
+
+!.env.example
+.DS_Store
+*.log
+*.pyc
