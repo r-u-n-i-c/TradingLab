@@ -9,9 +9,9 @@ from zoneinfo import ZoneInfo
 from alpaca.trading.enums import QueryOrderStatus
 from alpaca.trading.requests import GetOrdersRequest, MarketOrderRequest
 
-from alpaca_paper import (PAPER, AlpacaPaperBroker, PaperError, PaperHTTPError,
+from src.alpaca_paper import (PAPER, AlpacaPaperBroker, PaperError, PaperHTTPError,
                           PaperSession, field, number)
-from recovery import PROJECT, record_intent
+from src.recovery import PROJECT, record_intent
 
 RUNS = PROJECT / "runs"
 CLIENT_ID = "tradinglab-spy-buy-001"

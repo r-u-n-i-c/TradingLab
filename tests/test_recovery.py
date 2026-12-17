@@ -4,7 +4,7 @@ import sqlite3
 import subprocess
 import sys
 
-import recovery
+from src import recovery
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from unittest.mock import patch
@@ -12,7 +12,7 @@ from contextlib import closing
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from recovery import broker_path, connect_bot, snapshot_path, FakeBroker, ORDER_ID, run_bot, start_bot
+from src.recovery import broker_path, connect_bot, snapshot_path, FakeBroker, ORDER_ID, run_bot, start_bot
 
 
 def crash_after_acceptance(path):
@@ -380,7 +380,7 @@ class RecoveryTest(unittest.TestCase):
 
     def test_backup_write_failure_prevents_submission(self):
         with closing(connect_bot(self.path, initialize=True)) as db, patch(
-            "recovery.os.link", side_effect=OSError("storage unavailable")
+            "src.recovery.os.link", side_effect=OSError("storage unavailable")
         ), patch.object(FakeBroker, "submit") as submit:
             with self.assertRaisesRegex(OSError, "storage unavailable"):
                 run_bot(db, initialize=True)

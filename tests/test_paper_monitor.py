@@ -1,8 +1,8 @@
 import unittest
 from unittest.mock import Mock, patch
 
-import paper_monitor as monitor
-from paper_order import ORDER
+from src import paper_monitor as monitor
+from src.paper_order import ORDER
 
 
 class MonitorTests(unittest.TestCase):
@@ -10,7 +10,7 @@ class MonitorTests(unittest.TestCase):
     full = dict(pending, status="filled", filled_qty="1", filled_avg_price="500.25",
                 filled_at="2026-12-17T14:30:01Z")
 
-    @patch("paper_monitor.time.sleep")
+    @patch("src.paper_monitor.time.sleep")
     @patch("builtins.print")
     def test_changes(self, output, sleep):
         broker = Mock()

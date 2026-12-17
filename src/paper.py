@@ -4,8 +4,8 @@ import sqlite3
 from contextlib import closing
 from pathlib import Path
 
-from demo import propose
-from recovery import ORDER_ID, PROJECT
+from src.demo import propose
+from src.recovery import ORDER_ID, PROJECT
 
 
 def review(path):

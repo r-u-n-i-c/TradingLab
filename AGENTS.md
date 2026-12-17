@@ -1,5 +1,5 @@
 # Working agreement
-Read Current State.md first, then Decisions.md and System Map.md. Follow the active experiment when relevant. Inspect the current code before relying on a note. Distinguish proposed defaults from Erik’s decisions.
+Project notes live in docs/ and Python modules in src/. Run commands from the repository root. Read Current State.md first, then Decisions.md and System Map.md. Follow the active experiment when relevant. Inspect the current code before relying on a note. Distinguish proposed defaults from Erik’s decisions.
 
 Keep the project offline or paper-only. Keep credentials outside the vault. Never infer authorization to use real money. Preserve prior experiment records. For a new hypothesis copy the experiment template and record assumptions before running it.
 

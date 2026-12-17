@@ -7,7 +7,7 @@ from alpaca.trading.enums import QueryOrderStatus
 from alpaca.trading.requests import GetOrdersRequest
 from requests import Session, RequestException, Timeout
 
-from paper_keys import CredentialError, load_pair
+from src.paper_keys import CredentialError, load_pair
 
 PAPER = "https://paper-api.alpaca.markets/v2/"
 READS = {PAPER + name for name in ("account", "positions", "orders", "orders:by_client_order_id")}

@@ -9,7 +9,7 @@ from urllib.parse import parse_qs, urlsplit
 
 from requests import ConnectionError, Response, Timeout
 
-import alpaca_paper as paper
+from src import alpaca_paper as paper
 
 
 def reply(data, code=200):

@@ -4,14 +4,14 @@ import unittest
 from contextlib import redirect_stdout
 from unittest.mock import patch
 
-import paper_keys as keys
-from alpaca_paper import AlpacaPaperBroker, PaperError
-from paper_order import SupervisedBroker
+from src import paper_keys as keys
+from src.alpaca_paper import AlpacaPaperBroker, PaperError
+from src.paper_order import SupervisedBroker
 
 
 class CredentialTests(unittest.TestCase):
     def setUp(self):
-        for mock in (patch.dict(os.environ, {}, clear=True), patch("paper_keys.keychain")):
+        for mock in (patch.dict(os.environ, {}, clear=True), patch("src.paper_keys.keychain")):
             self.store = mock.start()
             self.addCleanup(mock.stop)
 
@@ -47,7 +47,7 @@ class CredentialTests(unittest.TestCase):
 
     def test_both_adapters_use_saved_pair_in_paper_mode(self):
         self.store.return_value = '["example-id", "example-secret"]'
-        with patch("alpaca_paper.TradingClient") as client:
+        with patch("src.alpaca_paper.TradingClient") as client:
             for broker in (AlpacaPaperBroker, SupervisedBroker):
                 broker().close()
                 client.assert_called_with(api_key="example-id", secret_key="example-secret",

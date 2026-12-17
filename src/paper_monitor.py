@@ -7,8 +7,8 @@ from datetime import datetime
 from decimal import InvalidOperation
 from zoneinfo import ZoneInfo
 
-from alpaca_paper import AlpacaPaperBroker, PaperError, field, number
-from paper_order import CLIENT_ID, RUNS, validate_order
+from src.alpaca_paper import AlpacaPaperBroker, PaperError, field, number
+from src.paper_order import CLIENT_ID, RUNS, validate_order
 
 FINAL = {"filled", "canceled", "expired", "rejected", "replaced"}
 PACIFIC = ZoneInfo("America/Los_Angeles")

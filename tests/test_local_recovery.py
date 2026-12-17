@@ -5,8 +5,8 @@ from contextlib import closing
 from tempfile import TemporaryDirectory
 from pathlib import Path
 
-from paper import review
-from recovery import ORDER_ID, PROJECT, local_process
+from src.paper import review
+from src.recovery import ORDER_ID, PROJECT, local_process
 
 
 class LocalRecoveryTest(unittest.TestCase):

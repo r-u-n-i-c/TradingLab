@@ -42,14 +42,14 @@ def keychain(action, *args):
 def saved_pair():
     raw = keychain("get_password")
     if raw is None:
-        raise CredentialError("No saved paper keys. Run .venv/bin/python paper_keys.py setup")
+        raise CredentialError("No saved paper keys. Run .venv/bin/python -m src.paper_keys setup")
     try:
         pair = json.loads(raw)
         if not isinstance(pair, list) or len(pair) != 2:
             raise ValueError
         return validate(*pair)
     except (ValueError, TypeError, CredentialError):
-        raise CredentialError("Invalid Keychain item. Run paper_keys.py setup again.") from None
+        raise CredentialError("Invalid Keychain item. Run .venv/bin/python -m src.paper_keys setup again.") from None
 
 
 def load_pair():

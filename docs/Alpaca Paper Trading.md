@@ -17,14 +17,14 @@ Select the paper account in the [Alpaca dashboard](https://app.alpaca.markets/).
 
 ```zsh
 unset ALPACA_PAPER_KEY_ID ALPACA_PAPER_SECRET_KEY
-.venv/bin/python paper_keys.py setup
+.venv/bin/python -m src.paper_keys setup
 ```
 
 The setup command saves both values in one macOS Keychain item under service `TradingLab.Alpaca.Paper` and account `paper-api`. It checks the saved values without contacting Alpaca. Running setup again replaces the saved pair. macOS may ask you to allow access. Use a trusted Python environment because [other scripts using the same Python executable may also have access](https://keyring.readthedocs.io/en/latest/#security-considerations).
 
-In a new terminal in TradingLab, use `.venv/bin/python paper_keys.py check` to verify local access without displaying keys. Run `.venv/bin/python alpaca_paper.py` to check Alpaca authentication. Both the account and supervised commands automatically read the saved pair.
+In a new terminal in TradingLab, use `.venv/bin/python -m src.paper_keys check` to verify local access without displaying keys. Run `.venv/bin/python -m src.alpaca_paper` to check Alpaca authentication. Both the account and supervised commands automatically read the saved pair.
 
-Use `.venv/bin/python paper_keys.py remove` to delete only this local item. This does not revoke broker credentials or clear environment variables. For a locked Keychain, check macOS permissions and retry.
+Use `.venv/bin/python -m src.paper_keys remove` to delete only this local item. This does not revoke broker credentials or clear environment variables. For a locked Keychain, check macOS permissions and retry.
 
 ### Optional environment variables
 A complete pair of ALPACA_PAPER_KEY_ID and ALPACA_PAPER_SECRET_KEY overrides Keychain. If only one is set or a value is invalid, the command stops. Unset both to return to Keychain. The program does not read a .env file. Leave .env.example unchanged.
@@ -43,18 +43,18 @@ Erik confirmed the read-only account matched the dashboard. These commands use t
 
 1. Check the proposal without submitting. The preview blocks restricted accounts, nonpositive buying power, any SPY holding, any open SPY order, complex orders and incomplete lists. Alpaca still decides whether funds are sufficient.
    ```zsh
-   .venv/bin/python paper_order.py preview
+   .venv/bin/python -m src.paper_order preview
    ```
 2. Only if the preview is correct and you intend to submit, run this once. The command repeats the account and exposure checks.
    ```zsh
-   .venv/bin/python paper_order.py submit --confirm BUY-1-SPY
+   .venv/bin/python -m src.paper_order submit --confirm BUY-1-SPY
    ```
-3. Check the order even after a timeout or restart. Compare status and filled quantity with Orders in the Alpaca paper dashboard. Use `.venv/bin/python alpaca_paper.py` to check positions. An order can disappear from open orders after filling or cancellation.
+3. Check the order even after a timeout or restart. Compare status and filled quantity with Orders in the Alpaca paper dashboard. Use `.venv/bin/python -m src.alpaca_paper` to check positions. An order can disappear from open orders after filling or cancellation.
    ```zsh
-   .venv/bin/python paper_order.py status
+   .venv/bin/python -m src.paper_order status
    ```
 
-Use `.venv/bin/python paper_order.py pause` to block new submissions across restarts. Use `.venv/bin/python paper_order.py resume` to clear the flag. Neither sends nor cancels anything. Pause cannot recall a request already sent. Manage any outstanding paper order in Alpaca.
+Use `.venv/bin/python -m src.paper_order pause` to block new submissions across restarts. Use `.venv/bin/python -m src.paper_order resume` to clear the flag. Neither sends nor cancels anything. Pause cannot recall a request already sent. Manage any outstanding paper order in Alpaca.
 
 An existing intent forces lookup only. The program never automatically resubmits, even after cancellation, rejection or an inconclusive lookup. Keep `runs/spy-paper.sqlite` and the client ID intact. If status is unknown or conflicts with the dashboard, pause and investigate. The local tracking database stores order metadata, never API credentials. This command does not sell a filled position.
 
@@ -95,7 +95,7 @@ Codex ran `.venv/bin/python -m unittest test_paper_order` (16 mocked tests passe
 Codex used the authenticated read-only Python adapter to look up the client ID, list open orders (limit 500) and read positions. Exactly one open SPY order matched the SQLite broker ID, accepted with 0/1 filled. No SPY position appeared. Running `check_limits("SPY", 1, positions, orders)` locally on those responses blocked another share because of the open order. No submission was attempted. This verifies the open-order input to the risk check in [[System Map]]. Fill and dashboard comparison remain pending.
 
 ## Watch the first order
-From TradingLab run `.venv/bin/python paper_monitor.py` in a foreground terminal. Keep the Mac awake and connected. It prints the first check and changes every 30 seconds at most. It shows average price for fills and the final fill time in Pacific time when filled. It exits on filled, canceled, expired, rejected, replaced or a read error. Ctrl-C stops watching only. Add `--once` for one check. No background alerts or SQLite updates. Use the status command above to reconcile.
+From TradingLab run `.venv/bin/python -m src.paper_monitor` in a foreground terminal. Keep the Mac awake and connected. It prints the first check and changes every 30 seconds at most. It shows average price for fills and the final fill time in Pacific time when filled. It exits on filled, canceled, expired, rejected, replaced or a read error. Ctrl-C stops watching only. Add `--once` for one check. No background alerts or SQLite updates. Use the status command above to reconcile.
 
 Codex verified an authenticated single check on December 16 at 22:42:53 PST, accepted 0/1. Repeated polling and fill display were tested with mocks only.
 

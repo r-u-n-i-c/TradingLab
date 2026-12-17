@@ -9,7 +9,7 @@ from contextlib import closing
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-PROJECT = Path(__file__).resolve().parent
+PROJECT = Path(__file__).resolve().parents[1]
 ORDER_ID = "synthetic-close-001-buy"
 
 
@@ -18,7 +18,7 @@ def storage_dirs(path):
     for name in ("RECOVERY", "SECONDARY", "BROKER"):
         default = Path.home() / f".tradinglab-{name.lower()}"
         root = Path(os.environ.get(f"TRADINGLAB_{name}_DIR", default)).expanduser().resolve()
-        if root.is_relative_to(path.resolve().parent) or root.is_relative_to(Path(__file__).resolve().parent):
+        if root.is_relative_to(path.resolve().parent) or root.is_relative_to(PROJECT):
             raise ValueError("Keep recovery storage outside the project and working folder")
         if any(root.is_relative_to(other) or other.is_relative_to(root) for other in roots):
             raise ValueError("Backup and broker directories must be separate")
@@ -301,7 +301,7 @@ def start_bot(path, *, initialize=False, restore=False):
 
 
 def local_process(path, *, initialize=False):
-    command = [sys.executable, str(PROJECT / "recovery.py"), "--local", str(path)]
+    command = [sys.executable, str(Path(__file__).resolve()), "--local", str(path)]
     if initialize:
         command.append("--initialize")
     return subprocess.run(command, check=True, capture_output=True, text=True, timeout=15).stdout

@@ -58,3 +58,5 @@ Append a dated line when a choice changes. Include the reason, affected experime
 2026-12-16 — Erik approved building automatic read-only order monitoring. Foreground polling every 30 seconds and Pacific display time are implementation defaults. No scheduled trading was authorized.
 
 2026-12-16 — Erik requested GitHub publication of the code and documentation. Codex chose private visibility as the default. Local credentials and runtime state stay outside Git.
+
+2026-12-16 — Erik approved organizing Python code in `src/` and Obsidian notes in `docs/`. Codex chose module commands from the root and retained the existing runtime paths.

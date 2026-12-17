@@ -2,10 +2,13 @@
 **Milestone 1 of 5** • Supervised Alpaca paper order • **In progress** • Owner Erik
 
 ## Next task
-After the December 17 regular open (06:30 PST), compare `.venv/bin/python paper_order.py status` with Alpaca paper Orders for a single matching order and its filled quantity. Do not resubmit.
+After the December 17 regular open (06:30 PST), compare `.venv/bin/python -m src.paper_order status` with Alpaca paper Orders for a single matching order and its filled quantity. Do not resubmit.
 
 ## Test folder cleanup · 2026-12-16
 Codex moved all six test modules into `tests/` and updated both imports used by the supervised restart test. From the project root, `.venv/bin/python -m unittest discover` passed all 84 offline tests and `.venv/bin/python -m unittest tests.test_paper_order` passed all 16 supervised tests with mocked HTTP. The risk and recovery paths in [[System Map]] are unchanged. No broker calls were made. The pending fill and dashboard check remain unresolved.
+
+## Source and notes move · 2026-12-16
+Codex ran `.venv/bin/python -m unittest discover` and all 85 offline tests passed, including the existing pause filename check. `.venv/bin/python -m src.demo` proposed BUY 1 and `.venv/bin/python -m src.recovery` recovered one synthetic order without duplication. Codex checked README links, Obsidian note targets and read the existing broker ID from root `runs/spy-paper.sqlite` with the monitor helper. The risk and feedback steps in [[System Map]] retain their original storage. No authenticated checks ran during this move. The fill and dashboard comparison remain open. Earlier command records retain historical paths.
 
 ## Session update · 2026-12-16
 Codex ran `.venv/bin/python -m unittest discover` with 84 offline tests passing. `.venv/bin/python -m pip check --no-cache-dir` reported no broken requirements. At 22:45:28 PST an authenticated `.venv/bin/python paper_monitor.py --once` matched the saved SPY order and returned accepted, 0/1. No new order was sent. The monitor reads the broker feedback shown in [[System Map]]. A fill and dashboard comparison are still outstanding.
