@@ -11,7 +11,7 @@ from unittest.mock import patch
 from requests import Timeout
 
 import paper_order as po
-from test_alpaca_paper import reply
+from tests.test_alpaca_paper import reply
 
 
 class SupervisedTests(unittest.TestCase):
@@ -188,7 +188,7 @@ class SupervisedTests(unittest.TestCase):
 import json, sys
 from pathlib import Path
 from unittest.mock import patch
-from test_alpaca_paper import reply
+from tests.test_alpaca_paper import reply
 import paper_order as po
 po.RUNS = Path(sys.argv[1])
 with patch('requests.Session.send', return_value=reply(json.loads(sys.argv[2]))) as send:

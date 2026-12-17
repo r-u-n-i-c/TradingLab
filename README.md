@@ -17,6 +17,8 @@ python3 -m venv .venv
 .venv/bin/python demo.py
 ```
 
+All test modules live in [tests/](tests/). To run just the supervised order checks from the project root, use `.venv/bin/python -m unittest tests.test_paper_order`. The recovery tests also cover older SQLite storage and migration commands.
+
 ## Check an existing paper order
 
 Use the original working folder and paper account. Read the [paper guide](Alpaca%20Paper%20Trading.md) for credential setup. Keep secrets in macOS Keychain or environment variables.

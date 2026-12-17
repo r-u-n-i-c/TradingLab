@@ -4,10 +4,16 @@
 ## Next task
 After the December 17 regular open (06:30 PST), compare `.venv/bin/python paper_order.py status` with Alpaca paper Orders for a single matching order and its filled quantity. Do not resubmit.
 
+## Test folder cleanup · 2026-12-16
+Codex moved all six test modules into `tests/` and updated both imports used by the supervised restart test. From the project root, `.venv/bin/python -m unittest discover` passed all 84 offline tests and `.venv/bin/python -m unittest tests.test_paper_order` passed all 16 supervised tests with mocked HTTP. The risk and recovery paths in [[System Map]] are unchanged. No broker calls were made. The pending fill and dashboard check remain unresolved.
+
 ## Session update · 2026-12-16
 Codex ran `.venv/bin/python -m unittest discover` with 84 offline tests passing. `.venv/bin/python -m pip check --no-cache-dir` reported no broken requirements. At 22:45:28 PST an authenticated `.venv/bin/python paper_monitor.py --once` matched the saved SPY order and returned accepted, 0/1. No new order was sent. The monitor reads the broker feedback shown in [[System Map]]. A fill and dashboard comparison are still outstanding.
 
 Codex verified private visibility for [TradingLab](https://github.com/r-u-n-i-c/TradingLab). Git excludes local order state, credentials, virtual environment and Obsidian settings. Keep the original working folder for recovery.
+
+## GitHub visibility check · 2026-12-16
+Codex queried the authenticated GitHub user, repository metadata, main commit and root contents. Git account r-u-n-i-c could read private TradingLab, including README.md and System Map.md. Remote main matched local commit cfd088b at the time of the check. Browser access remains unconfirmed. This check did not touch the trading loop.
 
 ## What works
 - **Authenticated read-only account check.** Erik confirmed that account status, balances, positions and open orders matched the Alpaca paper dashboard.
